@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto integrador</title>
+</head>
+<body>
+    <div id="pantalla"></div>
+    <script>
+        function principal() {
+            const n1 = -5;
+            const n2 = 10;
+            const visor = document.getElementById("pantalla");
+            
+            visor.innerHTML = `<h1>Resultados (${n1} y ${n2})</h1>`;
+
+            // Llama a las funciones
+            verificarSigno(n1); 
+            operarAnonima(n1, n2);
+            
+            // Llama a la funcion arrow
+            const prod = multiplicar(n1, n2);
+            visor.innerHTML += `<p>Multiplicación: ${prod}</p>`;
+        }
+
+        // funcion tradicional
+        function verificarSigno(num) {
+            let tipo = (num > 0) ? "Positivo" : (num < 0) ? "Negativo" : "Cero";
+            document.getElementById("pantalla").innerHTML += `<p>El primer número es: ${tipo}</p>`;
+        }
+
+        // funcion anonima
+        const operarAnonima = function(a, b) {
+            const suma = a + b;
+            const resta = a - b;
+            document.getElementById("pantalla").innerHTML += `<p>Suma: ${suma} | Resta: ${resta}</p>`;
+        };
+
+        // arrow funcion
+        const multiplicar = (a, b) => a * b;
+
+        // Ejecución inicial
+        principal();
+    </script>
+</body>
+</html>

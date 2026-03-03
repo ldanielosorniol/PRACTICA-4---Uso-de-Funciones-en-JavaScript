@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practica 4 de Daniel Osornio</title>
+</head>
+<body>
+    <h1>Funcion tradicional</h1>
+    <label for = "numero">Ingresa un numero y te dire si es par o impar:</label>
+    <input type="number" id="numero">
+    <button onclick="esPar()">Analizar</button>
+    <div id="resultadoEsPar"></div> 
+    
+    <h1>Funcion anonima</h1>
+    <label for = "numero">Ingresa un numero y te dare el factorial de este:</label>
+    <input type="number" id="numeroFactorial">
+    <button onclick="calcularFactorial()">Calcular</button>
+    <div id="resultadoFactorial"></div> 
+
+    <h1>Funcion Arrow</h1>
+    <label for = "numero">Ingresa un numero y te dare este al cuadrado</label>
+    <input type="number" id="numeroCuadrado">
+    <button onclick="calcularCuadrado()">Calcular</button>
+    <div id="resultadoCuadrado"></div> 
+
+    <script>
+        function esPar() {
+            let numero = document.getElementById("numero").value;
+            let resultado = document.getElementById("resultadoEsPar");
+            
+            if (numero % 2 === 0) {
+                resultado.textContent = `El número ${numero} es par.`;
+            } else {
+                resultado.textContent = `El número ${numero} es impar.`;
+            }
+        };
+        const calcularFactorial = function() {
+            const inputNumero = document.getElementById("numeroFactorial");
+            const displayResultado = document.getElementById("resultadoFactorial");
+            let n = parseInt(inputNumero.value);
+            let fact = 1;
+            for (let i = 1; i <= n; i++) {
+                fact *= i;
+            }   
+            displayResultado.innerHTML = `El factorial de ${n} es ${fact}.`;
+        };
+        const calcularCuadrado = () => {
+            const inputNumero = document.getElementById("numeroCuadrado");
+            const displayResultado = document.getElementById("resultadoCuadrado");
+            let n = parseFloat(inputNumero.value);
+            let cuadrado = n * n;
+            displayResultado.innerHTML = `El cuadrado de ${n} es ${cuadrado}.`;
+        };
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparacion de funciones</title>
+</head>
+<body>
+    <h1>Tipos de funciones</h1>
+
+    <h2>Funcion tradicional</h2>
+    <label for = numero>Ingresa un numero</label>
+    <input type="number" id="numero">
+    <button onclick="calcularCuadradoTradicional()">Calcular</button>
+    <div id="resultadoCuadradoTradicional"></div>
+
+    <h2>Funcion anonima</h2>
+    <label for = numero>Ingresa un numero</label>
+    <input type="number" id="numeroAnonimo">
+    <button onclick="calcularCuadradoAnonimo()">Calcular</button>
+    <div id="resultadoCuadradoAnonimo"></div>
+
+    <h2>Funcion arrow</h2>
+    <label for = numero>Ingresa un numero</label>
+    <input type="number" id="numeroArrow">
+    <button onclick="calcularCuadradoArrow()">Calcular</button>
+    <div id="resultadoCuadradoArrow"></div>
+
+    <script>
+        function calcularCuadradoTradicional() {
+            const input = document.getElementById("numero");
+            const displayResultado = document.getElementById("resultadoCuadradoTradicional");
+            let n = parseFloat(input.value);
+            let cuadrado = n * n;
+            displayResultado.innerHTML = `El cuadrado de ${n} es ${cuadrado}.`; 
+        };
+        const calcularCuadradoAnonimo = function() {
+            const input = document.getElementById("numeroAnonimo");
+            const displayResultado = document.getElementById("resultadoCuadradoAnonimo");
+            let n = parseFloat(input.value);
+            let cuadrado = n * n;
+            displayResultado.innerHTML = `El cuadrado de ${n} es ${cuadrado}.`; 
+        };
+        const calcularCuadradoArrow = () => {
+            const input = document.getElementById("numeroArrow");
+            const displayResultado = document.getElementById("resultadoCuadradoArrow");
+            let n = parseFloat(input.value);
+            let cuadrado = n * n;
+            displayResultado.innerHTML = `El cuadrado de ${n} es ${cuadrado}.`; 
+        };
+    </script>
+    
+</body>
+</html>

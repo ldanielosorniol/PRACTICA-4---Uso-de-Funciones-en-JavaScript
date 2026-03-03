@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinacion de funciones</title>
+</head>
+<body>
+  <h1>Calculadora de IVA</h1>
+  
+  <input type="number" id="num" placeholder="Ingresa un precio">
+  <button onclick="mostrar()">Calcular +16% IVA</button>
+  <div id="pantalla"></div>
+
+  <script>
+
+    // 1. Función Tradicional
+    function mostrar() {
+      const valor = parseFloat(document.getElementById('num').value);
+      const visor = document.getElementById('pantalla');
+
+
+      // 2. Función Anónima
+      const calculoIva = function(n) {
+        // 3. Arrow Function
+        const operacion = (monto) => monto * 1.16;
+        return operacion(n);
+      };
+
+      const resultado = calculoIva(valor);
+      
+
+      // Mostrar con innerHTML
+      visor.innerHTML = `Total: $${resultado.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
